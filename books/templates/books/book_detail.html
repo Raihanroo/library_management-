@@ -1,0 +1,39 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="nav-buttons">
+    <a href="{% url 'book-list' %}" class="btn btn-secondary">← সব বই</a>
+    <a href="{% url 'book-update' book.id %}" class="btn btn-warning">✏️ এডিট</a>
+    <a href="{% url 'book-delete' book.id %}" class="btn btn-danger" 
+       onclick="return confirm('আপনি কি নিশ্চিত এই বইটি মুছে ফেলতে চান?')">🗑️ ডিলিট</a>
+</div>
+
+<div class="card">
+    <div class="card-title">📖 {{ book.title }}</div>
+    <div class="card-content">
+        <p><strong>লেখক:</strong> {{ book.author }}</p>
+        <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+        <p><strong>প্রকাশ বছর:</strong> {{ book.publication_year }}</p>
+        {% if book.description %}
+        <p><strong>বিবরণ:</strong></p>
+        <p style="margin-left: 20px; padding: 15px; background: white; border-radius: 5px;">
+            {{ book.description }}
+        </p>
+        {% endif %}
+        <p><strong>যোগ করা হয়েছে:</strong> {{ book.created_at|date:"d M Y, h:i A" }}</p>
+        <p><strong>শেষ আপডেট:</strong> {{ book.updated_at|date:"d M Y, h:i A" }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">🔗 API Endpoints</div>
+    <div class="card-content">
+        <p><strong>GET:</strong> <code>/api/books/{{ book.id }}/</code></p>
+        <p><strong>PUT:</strong> <code>/api/books/{{ book.id }}/</code></p>
+        <p><strong>PATCH:</strong> <code>/api/books/{{ book.id }}/</code></p>
+        <p><strong>DELETE:</strong> <code>/api/books/{{ book.id }}/</code></p>
+    </div>
+</div>
+{% endblock %}

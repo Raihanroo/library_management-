@@ -1,0 +1,54 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+<div class="nav-buttons">
+    <a href="{% url 'book-list' %}" class="btn btn-primary">🏠 হোম</a>
+    <a href="{% url 'book-create' %}" class="btn btn-success">➕ নতুন বই যোগ করুন</a>
+    <a href="/api/books/" class="btn btn-secondary">🔗 API দেখুন</a>
+    <a href="/admin/" class="btn btn-warning">⚙️ Admin Panel</a>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_books }}</h3>
+        <p>মোট বই</p>
+    </div>
+</div>
+
+<div class="search-box">
+    <form method="GET" action="{% url 'book-list' %}">
+        <input type="text" name="search" placeholder="🔍 বই খুঁজুন (নাম বা লেখক)..." value="{{ search_query }}">
+    </form>
+</div>
+
+{% if books %}
+    {% for book in books %}
+    <div class="card">
+        <div class="card-title">{{ book.title }}</div>
+        <div class="card-content">
+            <p><strong>লেখক:</strong> {{ book.author }}</p>
+            <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+            <p><strong>প্রকাশ বছর:</strong> {{ book.publication_year }}</p>
+            {% if book.description %}
+            <p><strong>বিবরণ:</strong> {{ book.description }}</p>
+            {% endif %}
+            <p><strong>যোগ করা হয়েছে:</strong> {{ book.created_at|date:"d M Y, h:i A" }}</p>
+        </div>
+        <div class="card-actions">
+            <a href="{% url 'book-detail' book.id %}" class="btn btn-primary">👁️ বিস্তারিত</a>
+            <a href="{% url 'book-update' book.id %}" class="btn btn-warning">✏️ এডিট</a>
+            <a href="{% url 'book-delete' book.id %}" class="btn btn-danger" 
+               onclick="return confirm('আপনি কি নিশ্চিত এই বইটি মুছে ফেলতে চান?')">🗑️ ডিলিট</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon">📚</div>
+        <h3>কোনো বই পাওয়া যায়নি</h3>
+        <p>নতুন বই যোগ করে শুরু করুন!</p>
+        <br>
+        <a href="{% url 'book-create' %}" class="btn btn-success">➕ প্রথম বই যোগ করুন</a>
+    </div>
+{% endif %}
+{% endblock %}

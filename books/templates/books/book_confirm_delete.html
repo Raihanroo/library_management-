@@ -1,0 +1,30 @@
+{% extends "books/base.html" %}
+
+{% block title %}বই ডিলিট করুন{% endblock %}
+
+{% block content %}
+<div class="nav-buttons">
+    <a href="{% url 'book-list' %}" class="btn btn-secondary">← ফিরে যান</a>
+</div>
+
+<div class="card">
+    <div class="card-title">🗑️ বই ডিলিট নিশ্চিত করুন</div>
+    <div class="card-content">
+        <div class="alert alert-error">
+            <strong>সতর্কতা!</strong> আপনি কি নিশ্চিত যে আপনি এই বইটি মুছে ফেলতে চান?
+        </div>
+        
+        <p><strong>বইয়ের নাম:</strong> {{ book.title }}</p>
+        <p><strong>লেখক:</strong> {{ book.author }}</p>
+        <p><strong>ISBN:</strong> {{ book.isbn }}</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="card-actions">
+                <button type="submit" class="btn btn-danger">✓ হ্যাঁ, মুছে ফেলুন</button>
+                <a href="{% url 'book-detail' book.id %}" class="btn btn-secondary">❌ না, বাতিল করুন</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

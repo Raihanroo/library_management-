@@ -1,0 +1,54 @@
+{% extends "books/base.html" %}
+
+{% block title %}{% if book %}বই এডিট করুন{% else %}নতুন বই যোগ করুন{% endif %}{% endblock %}
+
+{% block content %}
+<div class="nav-buttons">
+    <a href="{% url 'book-list' %}" class="btn btn-secondary">← ফিরে যান</a>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        {% if book %}✏️ বই এডিট করুন{% else %}➕ নতুন বই যোগ করুন{% endif %}
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="title">বইয়ের নাম: *</label>
+            <input type="text" id="title" name="title" value="{{ book.title|default:'' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="author">লেখক: *</label>
+            <input type="text" id="author" name="author" value="{{ book.author|default:'' }}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="isbn">ISBN: *</label>
+            <input type="text" id="isbn" name="isbn" value="{{ book.isbn|default:'' }}" required 
+                   pattern=".{10,13}" title="ISBN অবশ্যই ১০ বা ১৩ অক্ষরের হতে হবে">
+        </div>
+        
+        <div class="form-group">
+            <label for="publication_year">প্রকাশ বছর: *</label>
+            <input type="number" id="publication_year" name="publication_year" 
+                   value="{{ book.publication_year|default:'' }}" required 
+                   min="1000" max="2100">
+        </div>
+        
+        <div class="form-group">
+            <label for="description">বিবরণ:</label>
+            <textarea id="description" name="description">{{ book.description|default:'' }}</textarea>
+        </div>
+        
+        <div class="card-actions">
+            <button type="submit" class="btn btn-success">
+                {% if book %}💾 আপডেট করুন{% else %}💾 সংরক্ষণ করুন{% endif %}
+            </button>
+            <a href="{% url 'book-list' %}" class="btn btn-danger">❌ বাতিল</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
